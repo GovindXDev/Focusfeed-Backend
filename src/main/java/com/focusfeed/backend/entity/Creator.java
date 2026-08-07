@@ -6,11 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
-@Data
 @Table(name = "creators")
 public class Creator {
 
@@ -25,4 +23,12 @@ public class Creator {
     private String displayName;
 
     private LocalDateTime lastFetchedAt;
+
+    public Long getId() { return id; }
+    public String getInstagramHandle() { return instagramHandle; }
+    public void setInstagramHandle(String instagramHandle) { this.instagramHandle = instagramHandle; }
+    public String getDisplayName() { return displayName; }
+    public void setDisplayName(String displayName) { this.displayName = displayName; }
+    public LocalDateTime getLastFetchedAt() { return lastFetchedAt; }
+    public void setLastFetchedAt(LocalDateTime lastFetchedAt) { this.lastFetchedAt = lastFetchedAt; }
 }

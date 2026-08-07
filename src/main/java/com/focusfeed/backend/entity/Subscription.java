@@ -11,15 +11,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
 @Table(name = "subscriptions",
     indexes = {
         @Index(name = "idx_user_id", columnList = "user_id"),
@@ -47,4 +41,11 @@ public class Subscription {
     protected void onCreate() {
         subscribedAt = LocalDateTime.now();
     }
+
+    public Long getId() { return id; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
+    public Creator getCreator() { return creator; }
+    public void setCreator(Creator creator) { this.creator = creator; }
+    public LocalDateTime getSubscribedAt() { return subscribedAt; }
 }
